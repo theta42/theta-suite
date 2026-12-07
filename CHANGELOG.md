@@ -1,3 +1,27 @@
+## [3.44.3] - 2026-12-06
+
+### Changed
+- **Node.js 24 across the stack.** Node 20/22 left maintenance; 24 ("Krypton")
+  is the current LTS. theta-directory, jump-host, and proxy images and their
+  installers (`NODE_MAJOR=24`, NodeSource `setup_24.x` / `node_24.x` repo)
+  move to Node 24; jump-host's gate and `engines.node` floors rise to `>=24`;
+  `setup.sh`'s pre-flight node check follows suit.
+- **OpenResty 1.31.1.1 → 1.31.9.1 in the proxy.** Picks up every security fix
+  published through 1.31.9.x, including the HTTP/2 memory-corruption fix
+  (CVE-2026-123007).
+- **Base image hygiene elsewhere.** ldap-client moves to `ubuntu:24.04`;
+  theta-agent's builder moves to `golang:1.26-alpine` and its runtime stage
+  pins `alpine:3.25` instead of floating `alpine:latest`.
+- **Integration suite verified green on the rebuilt stack** — 1119 tests
+  passed, 2 pre-existing skips.
+
+### Submodules
+- **sso-manager-node v2.41.1 → v2.41.2**
+- **jump-host v3.9.1 → v3.9.2**
+- **proxy v2.7.0 → v2.7.1**
+- **theta-agent v2.22.3 → v2.22.4**
+- **ldap-client v1.26.0 → v1.26.1**
+
 ## [3.44.2] - 2026-09-17
 
 ### Fixed

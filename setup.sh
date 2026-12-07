@@ -219,11 +219,11 @@ fi
 # warning rather than a hard stop; it just should not be a surprise 10 minutes
 # in.
 if ! command -v node >/dev/null 2>&1; then
-	warn "node is not installed on this host. The gateway needs it (>= 20.14) and"
+	warn "node is not installed on this host. The gateway needs it (>= 24) and"
 	warn "so do this script's config helpers. jump-host/install.sh will install it"
 	warn "from NodeSource later; set THETA_SKIP_NODE_INSTALL=1 to manage it yourself."
-elif (( $(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0) < 20 )); then
-	warn "node $(node -v) is older than the required 20.14 — jump-host/install.sh will upgrade it."
+elif (( $(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0) < 24 )); then
+	warn "node $(node -v) is older than the required 24 — jump-host/install.sh will upgrade it."
 fi
 
 # Is a named container running? (compose-independent check.)

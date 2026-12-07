@@ -32,6 +32,7 @@ spoke.env
 
 # Docker Compose runtime artifacts
 *.log
+docker-compose.test.yml
 
 # Jekyll build output (docs/ site) — generated, not committed.
 docs/_site
